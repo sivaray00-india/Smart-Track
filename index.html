@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <title>My Budget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Outfit:wght@400;600;700&family=Quicksand:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="My Budget">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+
+<body>
+    <div class="app-container">
+        <div id="login-screen" class="card" style="margin-top: 25px; padding: 26px 20px;">
+            <!-- 1. App Icon Logo -->
+            <!-- Horizontal Brand Header: Left Icon + Right Title & Tagline -->
+            <div
+                style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 22px; text-align: left;">
+                <img src="icon.png" alt="Logo"
+                    style="width: 54px; height: 54px; border-radius: 14px; box-shadow: 0 4px 12px rgba(37,99,235,0.2); flex-shrink: 0;">
+                <div>
+                    <h3 style="margin: 0; color: #0f172a; font-size: 22px; line-height: 1.2;">My Budget</h3>
+                    <p style="font-size: 12px; color: #64748b; margin: 3px 0 0 0;">Track • Save • Grow</p>
+                </div>
+            </div>
+
+            <!-- 2. Username Box with Icon -->
+            <div style="position: relative; width: 100%; margin-bottom: 10px;">
+                <span
+                    style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748b;">👤</span>
+                <input type="text" id="login-user" placeholder="Username" style="padding-left: 36px; margin: 0;">
+            </div>
+
+            <!-- 3. Password Box with Lock & Eye Icon -->
+            <div style="position: relative; width: 100%; margin-bottom: 12px;">
+                <span
+                    style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #64748b;">🔒</span>
+                <input type="password" id="login-pass" placeholder="Password"
+                    style="padding-left: 36px; padding-right: 40px; margin: 0;">
+                <span id="toggle-pass-eye"
+                    style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); cursor: pointer; color: #64748b; display: flex; align-items: center;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </span>
+            </div>
+
+            <!-- 4.     Same-Row Remember Me & Forgot Password -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 16px;">
+                <label style="display: flex; align-items: center; gap: 5px; color: #334155; cursor: pointer;">
+                    <input type="checkbox" id="remember-me" style="width: auto; margin: 0;"> Remember Me
+                </label>
+                <span id="forgot-pass-link" style="color: #2563eb; cursor: pointer; font-weight: 500;">Forgot
+                    Password?</span>
+            </div>
+
+            <!-- 5. Royal Blue Gradient Login Button -->
+            <button id="login-btn" class="entry-button"
+                style="background: linear-gradient(135deg, #1e3a8a, #2563eb); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);">Login</button>
+
+            <!-- Password Recovery Box -->
+            <div id="recovery-box"
+                style="display: none; border-top: 1px solid #cbd5e1; padding-top: 12px; margin-top: 14px;">
+                <input type="text" id="rec-email" placeholder="Enter Registered Email ID">
+                <input type="text" id="rec-answer" placeholder="Enter Security Answer">
+                <button id="recover-btn" style="background-color: #2563eb;">Verify & Show Password</button>
+            </div>
+
+            <!-- 6.     Biometric Fingerprint Section -->
+            <div style="text-align: center; margin-top: 20px; padding-top: 16px; border-top: 1px dashed #cbd5e1;">
+                <button id="fingerprint-btn" class="bio-circle-btn" title="Unlock with Fingerprint">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" />
+                        <path d="M14 13.12c0 2.38 0 6.38-1 8.88" />
+                        <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" />
+                        <path d="M2 12a10 10 0 0 1 18-6" />
+                        <path d="M2 16h.01" />
+                        <path d="M21.8 16c.2-2 .131-5.354 0-6" />
+                        <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" />
+                        <path d="M8.65 22c.21-.66.45-1.32.57-2" />
+                        <path d="M9 6.8a6 6 0 0 1 9 5.2v2" />
+                    </svg>
+                </button>
+                <p style="font-size: 12px; color: #475569; margin: 8px 0 0 0; font-weight: 500;">Tap to Unlock with
+                    Fingerprint</p>
+            </div>
+        </div>
+
+
+
+        <div id="home-screen" style="display: none;">
+            <!-- Top Small Header -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                <span style="font-size: 15px; font-weight: 700; color: #0f172a;">👋 My Budget</span>
+                <div class="custom-cal-box">
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(-1)">◀</button>
+                    <span class="cal-label-display global-month-text">Dec 2026</span>
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(1)">▶</button>
+                </div>
+            </div>
+
+
+            <!-- 1. Hero Balance & Summary Card -->
+            <div id="my-budget-card"
+                style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; border-radius: 20px; padding: 20px; margin-bottom: 14px; box-shadow: 0 10px 20px rgba(30, 58, 138, 0.25); text-align: left;">
+                <p
+                    style="margin: 0; font-size: 12px; color: #93c5fd; text-transform: uppercase; letter-spacing: 0.8px;">
+                    Balance this month</p>
+                <h2 style="margin: 4px 0 16px 0; font-size: 30px; font-weight: 700;">₹ <span
+                        id="balance-display">0</span></h2>
+                <!-- 3-Column Mini Stats Inside Hero Card -->
+                <div id="month-summary"
+                    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: rgba(255, 255, 255, 0.1); padding: 10px; border-radius: 14px; text-align: center;">
+                    <div>
+                        <span style="font-size: 15px; color: #86efac; display: block;">↓ Income</span>
+                        <strong style="font-size: 13px;">₹<span id="sum-income">0</span></strong>
+                    </div>
+                    <div
+                        style="border-left: 1px solid rgba(255,255,255,0.15); border-right: 1px solid rgba(255,255,255,0.15);">
+                        <span style="font-size: 15px; color: #fca5a5; display: block;">↑ Expense</span>
+                        <strong style="font-size: 13px;">₹<span id="sum-expense">0</span></strong>
+                    </div>
+                    <div>
+                        <span style="font-size: 15px; color: #fde047; display: block;">★ Invest</span>
+                        <strong style="font-size: 13px;">₹<span id="sum-invest">0</span></strong>
+                    </div>
+                </div>
+                <p id="bank-total-line" style="margin: 10px 0 0 0; font-size: 11px; color: #bfdbfe;"></p>
+            </div>
+
+            <!-- 2. Vibrant New Entry Button -->
+            <button id="new-entry-btn" class="entry-button"
+                style="background: linear-gradient(135deg, #2563eb, #0ea5e9); box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3); margin-bottom: 14px; font-size: 15px;">+
+                New Entry</button>
+            <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-top: -6px; margin-bottom: 14px;">
+                <button id="home-wa-btn" class="entry-button"
+                    style="background: #ffffff; color: #166534; border: 1.5px solid #86efac; box-shadow: none; margin: 0; font-size: 13px;">💬 From WhatsApp</button>
+                <button id="home-voice-btn" class="entry-button"
+                    style="background: #ffffff; color: #7c3aed; border: 1.5px solid #c4b5fd; box-shadow: none; margin: 0; font-size: 13px;">🎤 Speak</button>
+            </div>
+            <!-- Clean White Card for Today's Expense -->
+            <div class="card" style="text-align: left; padding: 16px; margin-bottom: 14px; display: block;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h4 style="margin: 0; color: #0f172a; font-size: 15px;">🧾 Today's Expense</h4>
+                    <span id="daily-guard-badge" onclick="setDailyLimit()"
+                        style="font-size: 11px; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 12px; cursor: pointer; font-weight: 600; white-space: nowrap;">🎯
+                        Set Daily Cap</span>
+                </div>
+                <ul id="today-expense-list"
+                    style="margin: 0; padding-left: 18px; font-size: 13px; color: #334155; line-height: 1.7;"></ul>
+            </div>
+            <!-- Monthly Insight Card (spending pace + top category) -->
+            <div class="card" id="insight-card" style="text-align: left; padding: 16px; margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h4 style="margin: 0; color: #0f172a; font-size: 15px;">💡 This Month at a Glance</h4>
+                    <span id="month-budget-badge" onclick="setMonthlyBudget()"
+                        style="font-size: 11px; background: #ede9fe; color: #6d28d9; padding: 4px 10px; border-radius: 12px; cursor: pointer; font-weight: 600; white-space: nowrap;">🎯 Set Budget</span>
+                </div>
+                <div id="month-budget-box"></div>
+                <div id="insight-body" style="font-size: 13px; color: #334155;"></div>
+                <button id="share-month-btn" type="button" class="share-btn">📤 Share this month's report on WhatsApp</button>
+            </div>
+            <!-- 4. Compact Remind Me Card -->
+            <div class="card" style="text-align: left; padding: 16px;">
+                <h4 style="margin: 0 0 10px 0; color: #0f172a; font-size: 15px;">🔔 Remind Me</h4>
+                <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                    <input type="text" id="rem-title" placeholder="Bill / RD / Chit Name"
+                        style="margin: 0; font-size: 13px;">
+                    <input type="date" id="rem-date" style="margin: 0; font-size: 13px;">
+                </div>
+                <button id="add-rem-btn" style="background: #d5deec; font-size: 13px; padding: 10px;">Set
+                    Reminder</button>
+                <ul id="reminder-list" style="margin: 10px 0 0 0; padding-left: 16px; font-size: 13px;"></ul>
+            </div>
+            <!-- Important Dates & Milestones Card -->
+            <div class="card" style="text-align: left; padding: 16px; margin-top: 14px;">
+                <h4 style="margin: 0 0 10px 0; color: #0f172a; font-size: 15px;">🎂 Important Dates</h4>
+                <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                    <input type="text" id="imp-title" placeholder="Birthday / Policy / Renewal"
+                        style="margin: 0; font-size: 13px; flex: 1.4;">
+                    <input type="date" id="imp-date" style="margin: 0; font-size: 13px; flex: 1;">
+                </div>
+                <button id="add-imp-btn" style="background: #d5deec; font-size: 13px; padding: 10px;">Save </button>
+                <ul id="imp-dates-list" style="margin: 10px 0 0 0; padding-left: 16px; font-size: 13px;"></ul>
+            </div>
+        </div>
+
+
+        <div id="entry-screen" style="display: none;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <button type="button" id="entry-back-btn" class="back-btn" title="Back">‹</button>
+                <h3 style="margin: 0; font-size: 17px; color: #0f172a;">New Entry</h3>
+            </div>
+            <div class="type-pills" id="entry-type-pills">
+                <button type="button" data-type="expense" class="type-pill">↑ Expense</button>
+                <button type="button" data-type="income" class="type-pill">↓ Income</button>
+                <button type="button" data-type="invest" class="type-pill">★ Invest</button>
+                <button type="button" data-type="transfer" class="type-pill">🔄 Transfer</button>
+            </div>
+            <p id="entry-type-hint" style="text-align: center; font-size: 13px; color: #64748b; margin: 0 0 14px 0;">👆 Select a type above to add an entry</p>
+            <select id="entry-type-select" style="display: none;">
+                <option value=" ">Select type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+                <option value="invest">Invest</option>
+                <option value="transfer">Self Transfer</option>
+            </select>
+            <div id="income-form" style="display: none;">
+                <select id="inc-type">
+                    <option value=" ">Select type</option>
+                    <option value="Siva">Siva</option>
+                    <option value="Gomathy">GOMATHY</option>
+                    <option value="Cell phone">cell phone</option>
+                </select>
+                <select id="inc-mode">
+                    <option value="upi">UPI</option>
+                    <option value="cash">Cash</option>
+                    <option value="bank transfer">Bank transfer</option>
+                </select>
+                <input type="text" id="inc-amount" placeholder="Amount (e.g. 5000+1000)" inputmode="decimal" class="calc-amount" autocomplete="off">
+                <input type="date" id="inc-date">
+                <select id="inc-account">
+                    <option value="SBI">SBI</option>
+                    <option value="CUB">CUB</option>
+                    <option value="HDFC">HDFC</option>
+                </select>
+                <button id="save-income-btn">Save Button</button>
+            </div>
+
+            <div id="expense-form" style="display: none;">
+                <input type="date" id="exp-date">
+                <input type="text" id="exp-amount" placeholder="Amount (e.g. 60+45+120)" inputmode="decimal" class="calc-amount" autocomplete="off">
+                <input type="text" id="exp-desc" placeholder="Description">
+                <select id="exp-catagory">
+                    <option value="Grocery">Grocery</option>
+                    <option value="Milk">Milk</option>
+                    <option value="Non veg">Non veg</option>
+                    <option value="petrol">petrol</option>
+                    <option value="bills">bills</option>
+                    <option value="silambam">silambam</option>
+                </select>
+                <select id="exp-account">
+                    <option value="SBI">SBI</option>
+                    <option value="CUB">CUB</option>
+                    <option value="HDFC">HDFC</option>
+                    <option value="Cash">Cash</option>
+                </select>
+                <div class="photo-pick">
+                    <label for="exp-photo-input" class="photo-btn">📷 Add bill photo (optional)</label>
+                    <input type="file" id="exp-photo-input" accept="image/*" style="display: none;">
+                    <div id="exp-photo-preview"></div>
+                </div>
+                <button id="save-expense-btn"> Save Expense</button>
+            </div>
+
+            <div id="invest-form" style="display: none;">
+                <input type="date" id="invest-date">
+                <select id="invest-type">
+                    <option value="RD">RD</option>
+                    <option value="Gold Chit">Gold Chit</option>
+                    <option value="Stock">Stock</option>
+                    <option value="fund">fund</option>
+                    <option value="bond">bond</option>
+                    <option value="interst">interst</option>
+                </select>
+                <input type="text" id="invest-desc" placeholder="Description/Scheme Name">
+                <input type="text" id="invest-amount" placeholder="Amount" inputmode="decimal" class="calc-amount" autocomplete="off">
+                <select id="invest-account">
+                    <option value="SBI">SBI</option>
+                    <option value="CUB">CUB</option>
+                    <option value="HDFC">HDFC</option>
+                </select>
+                <button id="save-invest-btn">Save Invest</button>
+            </div>
+
+            <div id="transfer-form" style="display:none;">
+                <input type="date" id="trf-date">
+                <label class="field-label">From</label>
+                <select id="trf-from"></select>
+                <label class="field-label">To</label>
+                <select id="trf-to"></select>
+                <input type="text" id="trf-amount" placeholder="Transfer Amount ₹" inputmode="decimal" class="calc-amount" autocomplete="off">
+                <button id="save-transfer-btn" style="background: linear-gradient(135deg, #0284c7, #2563eb);">Save
+                    Transfer</button>
+            </div>
+            <p id="status-msg" style="color: green;text-align: center;"></p>
+            <div class="card" id="wa-card"
+                style="text-align: left; padding: 12px 14px; margin-bottom: 12px; background: #f0fdf4; border: 1px solid #bbf7d0;">
+                <h4 style="margin: 0 0 4px 0; font-size: 13px; color: #166534;">💬 Paste from WhatsApp / 🎤 Speak</h4>
+                <p style="margin: 0 0 6px 0; font-size: 11px; color: #15803d;">Paste a WhatsApp message / bank SMS, or tap 🎤 and say "பால் 60, பெட்ரோல் 200" (Tanglish: "paal arubathu, petrol irunooru"). You can check &amp; edit before saving.</p>
+                <div style="display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-bottom: 6px;">
+                    <button id="voice-btn" type="button" class="voice-btn" style="margin: 0;">🎤 Tap and speak</button>
+                    <select id="voice-lang" style="margin: 0; padding: 6px 8px; font-size: 12px; width: auto;">
+                        <option value="ta-IN">தமிழ்</option>
+                        <option value="tanglish">Tanglish</option>
+                        <option value="en-IN">English</option>
+                    </select>
+                </div>
+                <textarea id="wa-paste-box" rows="4"
+                    placeholder="Example:&#10;Milk 60, Grocery 450&#10;Petrol - ₹200&#10;[24/12, 9:15 pm] Siva: Vegetables 120"
+                    style="width: 100%; border-radius: 10px; border: 1px solid #cbd5e1; padding: 8px; font-size: 13px; box-sizing: border-box; font-family: inherit;"></textarea>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 6px; margin-top: 6px;">
+                    <button id="wa-clip-btn" type="button" style="background: #ffffff; color: #166534; border: 1px solid #86efac; font-size: 12px; padding: 8px; margin: 0;">📋 Paste</button>
+                    <button id="wa-clear-btn" type="button" style="background: #ffffff; color: #64748b; border: 1px solid #cbd5e1; font-size: 12px; padding: 8px; margin: 0;">✕ Clear</button>
+                    <button id="wa-parse-btn" type="button" style="background: #16a34a; font-size: 12px; padding: 8px; margin: 0;">🔍 Read Message</button>
+                </div>
+                <div id="wa-preview-wrap" style="display: none; margin-top: 10px;">
+                    <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 6px;">
+                        <label class="field-label" style="margin: 0; white-space: nowrap;">Paid from</label>
+                        <select id="wa-account" style="margin: 0; padding: 7px 10px; font-size: 12px;"></select>
+                    </div>
+                    <div id="wa-preview"></div>
+                    <button id="wa-save-btn" type="button" style="background: linear-gradient(135deg, #15803d, #16a34a); font-size: 13px; padding: 10px; margin: 8px 0 0 0;">✅ Save</button>
+                </div>
+            </div>
+            <div class="card"
+                style="text-align: left; padding: 12px 14px; margin-bottom: 12px; background: #eff6ff; border: 1px solid #bfdbfe;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <h4 style="margin: 0; font-size: 13px; color: #1e3a8a;">🔁 Monthly Fixed Bills</h4>
+                    <button id="add-fixed-bill-btn"
+                        style="width: auto; background: #2563eb; font-size: 11px; padding: 4px 10px; margin: 0;">+ Add
+                        Bill</button>
+                </div>
+                <div id="fixed-bills-chips" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;"></div>
+                <button id="run-fixed-bills-btn"
+                    style="background: linear-gradient(135deg, #1e3a8a, #2563eb); font-size: 12px; padding: 8px; margin: 0;">⚡
+                    Post All Fixed Bills Now</button>
+            </div>
+        </div>
+
+
+        <div id="budget-screen" style="display: none;">
+            <!-- 1. TopHeader & Month Picker Bar -->
+            <div class="card"
+                style="padding: 12px 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="text-align: left;">
+                    <h3 style="margin: 0; font-size: 16px; color: #0f172a;">📜 Transactions</h3>
+                    <span style="font-size: 11px; color: #64748b;">Monthly Ledger</span>
+                </div>
+                <div class="custom-cal-box">
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(-1)">◀</button>
+                    <span class="cal-label-display global-month-text">Dec 2026</span>
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(1)">▶</button>
+                </div>
+            </div>
+
+            <input type="text" id="search-entry-input" placeholder="🔍 Search title, bank, category..."
+                style="margin-bottom: 6px; border-radius: 12px;">
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #475569; margin: 0 2px 10px; cursor: pointer;">
+                <input type="checkbox" id="search-all-months" style="width: auto; margin: 0;"> Search in all months
+            </label>
+            <!-- 2. 4-Column Pill Filter Tabs -->
+            <div class="filter-tabs"
+                style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px;">
+                <button class="filter-btn" data-type="all"
+                    style="padding: 8px 4px; font-size: 12px; border-radius: 12px; margin: 0;">ALL</button>
+                <button class="filter-btn" data-type="income"
+                    style="padding: 8px 4px; font-size: 12px; border-radius: 12px; margin: 0;">Income</button>
+                <button class="filter-btn" data-type="expense"
+                    style="padding: 8px 4px; font-size: 12px; border-radius: 12px; margin: 0;">Expense</button>
+                <button class="filter-btn" data-type="invest"
+                    style="padding: 8px 4px; font-size: 12px; border-radius: 12px; margin: 0;">Invest</button>
+            </div>
+            <div id="ledger-summary" style="font-size: 12px; color: #475569; margin: -6px 2px 10px; text-align: left;"></div>
+            <!-- 3. Clean Transaction Cards List -->
+            <ul id="all-entries-list" class="entry-list" style="list-style: none; padding: 0; margin: 0;"></ul>
+        </div>
+
+
+        <div id="analysis-screen" style="display: none;">
+            <!-- 1. Sleek Top Pill Tabs -->
+            <!-- 1. 5-Column Pill Tabs Inside Analysis -->
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px;">
+                <span style="font-size: 15px; font-weight: 700; color: #0f172a;">📊 Monthly Analysis</span>
+                <div class="custom-cal-box">
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(-1)">◀</button>
+                    <span class="cal-label-display global-month-text">Dec 2026</span>
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(1)">▶</button>
+                </div>
+            </div>
+            <div class="ana-tabs">
+                <button class="analysis-btn active-ana-tab" data-target="exp-analysis-box"
+                    style="padding: 8px 2px; font-size: 11px; border-radius: 12px; margin: 0; border: none; font-weight: 600;">Expense</button>
+                <button class="analysis-btn" data-target="limit-analysis-box"
+                    style="padding: 8px 2px; font-size: 11px; border-radius: 12px; margin: 0; border: none; font-weight: 600;">Limit</button>
+                <button class="analysis-btn" data-target="inc-analysis-box"
+                    style="padding: 8px 2px; font-size: 11px; border-radius: 12px; margin: 0; border: none; font-weight: 600;">Income</button>
+                <button class="analysis-btn" data-target="inv-analysis-box"
+                    style="padding: 8px 2px; font-size: 11px; border-radius: 12px; margin: 0; border: none; font-weight: 600;">Invest</button>
+                <button class="analysis-btn" data-target="bank-analysis-box"
+                    style="padding: 8px 2px; font-size: 11px; border-radius: 12px; margin: 0; border: none; font-weight: 600;">Bank</button>
+                <button class="analysis-btn" data-target="loan-analysis-box"
+                    style="padding: 8px 2px; font-size: 11px; border-radius: 12px; margin: 0; border: none; font-weight: 600;">Loan</button>
+            </div>
+
+            <!-- 2. Expense Tab (Clean & Short) -->
+            <div id="exp-analysis-box">
+                <div class="card" style="text-align: left; padding: 12px 14px; margin-bottom: 10px;">
+                    <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">➕ Add Expense Category</h4>
+                    <div style="display: flex; gap: 6px;">
+                        <input type="text" id="new-exp-cat" placeholder="e.g. Medical, Snacks" style="margin: 0;">
+                        <button id="add-exp-cat-btn" style="width: auto; padding: 0 16px; margin: 0;">+ Add</button>
+                    </div>
+                </div>
+                <div class="card" style="text-align: left; padding: 14px;">
+                    <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">🧾 Expense History</h4>
+                    <ul id="analysis-expense-list"
+                        style="margin: 0; padding-left: 16px; font-size: 13px; color: #334155;"></ul>
+                </div>
+            </div>
+
+            <!-- 3. Dedicated Limit Tab -->
+            <div id="limit-analysis-box" style="display: none;">
+                <div class="card" style="text-align: left; padding: 12px 14px; margin-bottom: 10px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0; font-size: 14px; color: #0f172a;">🎯 Set Category Limit</h4>
+                        <button id="del-exp-cat-btn" class="trash-btn" title="Delete Selected Category">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path
+                                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                </path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div style="display: flex; gap: 6px; align-items: center;">
+                        <select id="limit-cat" style="margin: 0; flex: 1.2;"></select>
+                        <input type="number" id="cat-limit-input" placeholder="₹ Limit" style="margin: 0; flex: 1;">
+                        <button id="save-limit-btn"
+                            style="width: auto; background: linear-gradient(135deg, #1e3a8a, #2563eb); padding: 10px 16px; font-size: 13px; margin: 0; flex-shrink: 0;">Set</button>
+                    </div>
+                </div>
+
+                <!-- Compact Limits Progress Card -->
+                <div id="category-bars-container" class="card" style="padding: 12px 14px; text-align: left;"></div>
+            </div>
+
+        <!-- 3. Income Status Tab -->
+        <div id="inc-analysis-box" style="display: none;">
+            <!-- Add Income Card -->
+            <div class="card" style="text-align: left; padding: 12px 14px; margin-bottom: 10px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">➕ Add Income Source</h4>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="new-inc-item" placeholder="e.g. Bonus, Rent" style="margin: 0;">
+                    <button id="add-inc-btn" style="width: auto; padding: 0 16px; margin: 0;">+ Add</button>
+                </div>
+            </div>
+
+            <!-- Checklist Card -->
+            <div class="card" style="text-align: left; padding: 12px 14px; margin-bottom: 10px;">
+                <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #0f172a;">✅ Monthly Income Checklist</h4>
+                <ul id="inc-checklist" style="list-style: none; padding: 0; margin: 0; font-size: 14px;"></ul>
+            </div>
+
+
+        </div>
+
+        <!-- 4. Invest Status Tab -->
+        <div id="inv-analysis-box" style="display: none;">
+            <!-- Add Invest Card -->
+            <div class="card" style="text-align: left; padding: 12px 14px; margin-bottom: 10px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">➕ Add Invest Scheme</h4>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="new-inv-item" placeholder="e.g. Mutual Fund, PPF" style="margin: 0;">
+                    <button id="add-inv-btn" style="width: auto; padding: 0 16px; margin: 0;">+ Add</button>
+                </div>
+            </div>
+
+            <!-- Checklist Card -->
+            <div class="card" style="text-align: left; padding: 12px 14px; margin-bottom: 10px;">
+                <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #0f172a;">📈 Monthly Investment List</h4>
+                <ul id="inv-checklist" style="list-style: none; padding: 0; margin: 0; font-size: 14px;"></ul>
+            </div>
+
+
+            <!-- Chit / RD / Gold chit tracker -->
+            <div class="card" style="text-align: left; padding: 14px; margin-top: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h4 style="margin: 0; font-size: 14px; color: #0f172a;">🪙 Chit / RD / Gold Scheme</h4>
+                    <button id="chit-toggle-btn" type="button"
+                        style="width: auto; background: #ca8a04; font-size: 11px; padding: 4px 10px; margin: 0;">+ Add</button>
+                </div>
+                <div id="chit-form" style="display: none; border: 1px dashed #fcd34d; border-radius: 12px; padding: 10px; margin-bottom: 10px; background: #fffbeb;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                        <input type="text" id="chit-name" placeholder="Name (e.g. Ramesh Chit)" style="margin: 0;">
+                        <select id="chit-type" style="margin: 0;">
+                            <option value="chit">🪙 Chit (சீட்டு)</option>
+                            <option value="gold">🥇 Gold Scheme</option>
+                            <option value="rd">🏦 RD</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                        <input type="text" id="chit-monthly" placeholder="Monthly ₹" inputmode="decimal" class="calc-amount" autocomplete="off" style="margin: 0;">
+                        <input type="number" id="chit-total" placeholder="Total months (e.g. 20)" inputmode="numeric" style="margin: 0;">
+                    </div>
+                    <label class="field-label" style="margin-top: 8px;">First installment date</label>
+                    <input type="date" id="chit-start" style="margin-bottom: 6px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                        <input type="text" id="chit-maturity" placeholder="Maturity ₹ (optional)" inputmode="decimal" class="calc-amount" autocomplete="off" style="margin: 0;">
+                        <input type="number" id="chit-already" placeholder="Already paid months" inputmode="numeric" style="margin: 0;">
+                    </div>
+                    <label class="field-label" style="margin-top: 8px;">Pay from</label>
+                    <select id="chit-account" style="margin-bottom: 8px;"></select>
+                    <button id="chit-save-btn" type="button" style="background: linear-gradient(135deg, #a16207, #ca8a04); margin: 0;">Save Scheme</button>
+                </div>
+                <div id="chit-list" style="font-size: 13px; color: #475569;"></div>
+            </div>
+
+            <div class="card" style="text-align: left; padding: 14px; margin-top: 10px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h4 style="margin: 0; font-size: 14px; color: #0f172a;">🎯 Savings Goal Tracker</h4>
+                    <button id="set-goal-btn"
+                        style="width: auto; background: #4749d1; font-size: 11px; padding: 4px 10px; margin: 0;">+ Set
+                        Goal</button>
+                </div>
+                <div id="goal-tracker-box" style="font-size: 13px; color: #475569;">No goal set yet.</div>
+            </div>
+
+        </div>
+
+
+        <!-- 5. Bank Summary Tab -->
+        <div id="bank-analysis-box" style="display: none;">
+            <div class="card" style="text-align: left; padding: 15px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">🏦 Add Bank Account</h4>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="new-bank-input" placeholder="e.g. Axis, ICICI" style="margin: 0;">
+                    <button id="add-bank-btn" style="width: auto; padding: 0 16px; margin: 0;">+ Add</button>
+                </div>
+            </div>
+            <div id="bank-cards-container"></div>
+        </div>
+        <!-- 6. Loans / Lending Tab -->
+        <div id="loan-analysis-box" style="display: none;">
+            <div id="loan-summary"></div>
+            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">🤝 Add Loan / Kadan</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                    <select id="loan-type" style="margin: 0;">
+                        <option value="given">💸 I Gave (Kuduthathu)</option>
+                        <option value="taken">🙏 I Took (Vaangiyathu)</option>
+                    </select>
+                    <input type="text" id="loan-person" placeholder="Person / Bank name" style="margin: 0;">
+                    <input type="text" id="loan-amount" placeholder="Amount ₹" inputmode="decimal" class="calc-amount" autocomplete="off" style="margin: 0;">
+                    <input type="text" id="loan-note" placeholder="Note (optional)" style="margin: 0;">
+                </div>
+                <label class="field-label" style="margin-top: 8px;">Date given / taken</label>
+                <input type="date" id="loan-date" style="margin-bottom: 6px;">
+                <label class="field-label">Return due date (optional)</label>
+                <input type="date" id="loan-due" style="margin-bottom: 10px;">
+                <button id="add-loan-btn" style="background: linear-gradient(135deg, #1e3a8a, #2563eb); margin: 0;">+ Save Loan</button>
+            </div>
+            <div id="loan-list"></div>
+        </div>
+        </div><!-- /analysis-screen -->
+
+
+        <div id="charts-screen" style="display: none;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">
+                <span style="font-size: 15px; font-weight: 700; color: #0f172a;">📈 Visual Charts</span>
+                <div class="custom-cal-box">
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(-1)">◀</button>
+                    <span class="cal-label-display global-month-text">Dec 2026</span>
+                    <button type="button" class="cal-arrow-btn" onclick="shiftGlobalMonth(1)">▶</button>
+                </div>
+            </div>
+
+
+
+            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">📅 Monthly Income vs Expense</h4>
+                <canvas id="monthly-bar-chart"></canvas>
+            </div>
+
+            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">🧾 Expense Breakdown</h4>
+                <canvas id="expense-chart"></canvas>
+            </div>
+
+            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">💰 Income Breakdown</h4>
+                <canvas id="income-chart"></canvas>
+            </div>
+
+            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">📈 Investment Breakdown</h4>
+                <canvas id="invest-chart"></canvas>
+            </div>
+
+            <div class="card" style="text-align: left; padding: 14px; margin-bottom: 12px;">
+                <h4 id="year-summary-title" style="margin: 0 0 8px 0; font-size: 14px; color: #0f172a;">📅 Year Summary</h4>
+                <div id="year-summary" style="overflow-x: auto;"></div>
+            </div>
+        </div>
+
+
+
+        <div id="profile-screen" style="display: none;">
+            <!-- 1. Luxury Dark Blue Hero Profile Header -->
+            <div
+                style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: white; border-radius: 22px; padding: 22px 16px; margin-bottom: 14px; text-align: center; box-shadow: 0 10px 22px rgba(30, 58, 138, 0.25);">
+                <div style="position: relative; width: 86px; height: 86px; margin: 0 auto 10px auto;">
+                    <img id="profile-pic-preview" src=""
+                        style="width: 86px; height: 86px; border-radius: 50%; background: #334155; object-fit: cover; border: 3px solid #60a5fa; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                    <label for="profile-pic-input"
+                        style="position: absolute; bottom: 0; right: 0; background: #2563eb; color: white; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 13px; border: 2px solid white;">📷</label>
+                </div>
+                <input type="file" id="profile-pic-input" accept="image/*" style="display: none;">
+                <h3 id="profile-greeting" style="margin: 0; font-size: 20px; font-weight: 700; color: #ffffff;">Hi,
+                    User!</h3>
+                <span
+                    style="font-size: 11px; background: rgba(255,255,255,0.15); color: #bfdbfe; padding: 3px 10px; border-radius: 12px; display: inline-block; margin-top: 6px;">✨
+                    Premium Personal Vault</span>
+            </div>
+
+            <!-- 2. Edit Personal Info (Clean Collapsible Card) -->
+            <details class="card" style="text-align: left; padding: 14px 16px; margin-bottom: 12px; cursor: pointer;"
+                open>
+                <summary
+                    style="font-weight: 600; font-size: 15px; color: #0f172a; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                    <span>👤 Personal Details</span>
+                    <span style="color: #64748b; font-size: 12px;">Edit ▾</span>
+                </summary>
+                <div style="margin-top: 12px; border-top: 1px solid #f1f5f9; padding-top: 10px;">
+                    <input type="text" id="prof-name" placeholder="Full Name" style="margin-bottom: 8px;">
+                    <input type="email" id="prof-email" placeholder="Email ID" style="margin-bottom: 10px;">
+                    <button id="save-personal-btn"
+                        style="background: linear-gradient(135deg, #1e3a8a, #2563eb); font-size: 13px; padding: 10px; margin: 0;">Save
+                        Personal Info</button>
+                </div>
+            </details>
+
+            <!-- 3. Login & Security (Collapsible Card) -->
+            <details class="card" style="text-align: left; padding: 14px 16px; margin-bottom: 12px; cursor: pointer;">
+                <summary
+                    style="font-weight: 600; font-size: 15px; color: #0f172a; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                    <span>🔒 Password & Security</span>
+                    <span style="color: #64748b; font-size: 12px;">Change ▾</span>
+                </summary>
+                <div style="margin-top: 12px; border-top: 1px solid #f1f5f9; padding-top: 10px;">
+                    <input type="text" id="sec-username" placeholder="New Username" style="margin-bottom: 8px;">
+                    <input type="password" id="sec-old-pass" placeholder="Current Password" style="margin-bottom: 8px;">
+                    <input type="password" id="sec-new-pass" placeholder="New Password" style="margin-bottom: 8px;">
+                    <select id="sec-question" style="margin-bottom: 8px;">
+                        <option value="">-- Select Security Question --</option>
+                        <option value="pet">What is your first pet's name?</option>
+                        <option value="school">What is your first school name?</option>
+                        <option value="city">What is your birth city?</option>
+                    </select>
+                    <input type="text" id="sec-answer" placeholder="Security Answer" style="margin-bottom: 10px;">
+                    <button id="save-security-btn"
+                        style="background: #1e293b; font-size: 13px; padding: 10px; margin: 0;">Update Security</button>
+                </div>
+            </details>
+
+            <!-- 4. Appearance & Lucida Fonts Card -->
+            <div class="card" style="text-align: left; padding: 16px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 10px 0; font-size: 15px; color: #0f172a;">🎨 Fonts & Theme</h4>
+                <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-bottom: 10px;">
+                    <div>
+                        <label style="font-size: 11px; color: #64748b; font-weight: 600;">Font Family</label>
+                        <select id="font-style-select" style="margin: 2px 0 0 0; font-size: 13px;">
+                            <optgroup label="✨ Lucida Collection">
+                                <option value="'Lucida Sans', 'Lucida Grande', sans-serif">Lucida Sans</option>
+                                <option value="'Lucida Handwriting', 'Dancing Script', cursive">Lucida Handwriting
+                                </option>
+                                <option value="'Lucida Bright', 'Lora', serif">Lucida Bright</option>
+                                <option value="'Lucida Console', monospace">Lucida Console</option>
+                            </optgroup>
+                            <optgroup label="📄 Classic & Office Fonts">
+                                <option value="'Calibri', 'Candara', 'Segoe UI', sans-serif">Calibri</option>
+                                <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                                <option value="'Cambria', Georgia, serif">Cambria</option>
+                                <option value="'Georgia', serif">Georgia</option>
+                                <option value="'Garamond', 'Playfair Display', serif">Garamond</option>
+                                <option value="'Verdana', Geneva, sans-serif">Verdana</option>
+                                <option value="'Trebuchet MS', sans-serif">Trebuchet MS</option>
+                                <option value="'Tahoma', sans-serif">Tahoma</option>
+                            </optgroup>
+                            <optgroup label="📱 Modern App Fonts">
+                                <option value="'Poppins', sans-serif" selected>Poppins (Default)</option>
+                                <option value="'Outfit', sans-serif">Outfit</option>
+                                <option value="'Quicksand', sans-serif">Quicksand</option>
+                                <option value="'Montserrat', sans-serif">Montserrat</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size: 11px; color: #64748b; font-weight: 600;">Text Size</label>
+                        <select id="font-size-select" style="margin: 2px 0 0 0; font-size: 13px;">
+                            <option value="12px">Small</option>
+                            <option value="14px" selected>Medium</option>
+                            <option value="16px">Large</option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Vibrant App Theme Swatches -->
+                <label
+                    style="font-size: 11px; color: #64748b; font-weight: 600; display: block; margin-bottom: 8px;">App
+                    Theme</label>
+                <div style="display: flex; gap: 12px; margin-bottom: 14px;">
+                    <button type="button" class="theme-dot"
+                        data-bg="linear-gradient(180deg, #bae6fd 0%, #7dd3fc 45%, #e0f2fe 100%)" data-text="#0c4a6e"
+                        style="background: linear-gradient(135deg, #0284c7, #38bdf8);" title="Ocean Blue"></button>
+                    <button type="button" class="theme-dot"
+                        data-bg="linear-gradient(180deg, #a7f3d0 0%, #6ee7b7 45%, #d1fae5 100%)" data-text="#064e3b"
+                        style="background: linear-gradient(135deg, #059669, #34d399);" title="Emerald Mint"></button>
+                    <button type="button" class="theme-dot"
+                        data-bg="linear-gradient(180deg, #ddd6fe 0%, #c4b5fd 45%, #ede9fe 100%)" data-text="#3b0764"
+                        style="background: linear-gradient(135deg, #7c3aed, #a78bfa);" title="Royal Purple"></button>
+                    <button type="button" class="theme-dot"
+                        data-bg="linear-gradient(180deg, #fed7aa 0%, #fdba74 45%, #ffedd5 100%)" data-text="#431407"
+                        style="background: linear-gradient(135deg, #ea580c, #fb923c);" title="Sunset Orange"></button>
+                    <button type="button" class="theme-dot"
+                        data-bg="linear-gradient(180deg, #fbcfe8 0%, #f9a8d4 45%, #fce7f3 100%)" data-text="#500724"
+                        style="background: linear-gradient(135deg, #db2777, #f472b6);" title="Vibrant Rose"></button>
+                </div>
+
+                <!-- Vibrant Text Ink Swatches -->
+                <label
+                    style="font-size: 11px; color: #64748b; font-weight: 600; display: block; margin-bottom: 8px;">Text
+                    Ink Color</label>
+                <div style="display: flex; gap: 12px;">
+                    <button type="button" class="text-dot" data-color="#0f172a" style="background: #0f172a;"
+                        title="Jet Black"></button>
+                    <button type="button" class="text-dot" data-color="#1d4ed8" style="background: #1d4ed8;"
+                        title="Royal Blue"></button>
+                    <button type="button" class="text-dot" data-color="#047857" style="background: #047857;"
+                        title="Deep Emerald"></button>
+                    <button type="button" class="text-dot" data-color="#6d28d9" style="background: #6d28d9;"
+                        title="Electric Violet"></button>
+                    <button type="button" class="text-dot" data-color="#be123c" style="background: #be123c;"
+                        title="Crimson Red"></button>
+                </div>
+            </div>
+
+            <div class="card" style="text-align: left; padding: 16px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 10px 0; font-size: 15px; color: #0f172a;">⚙️ App Settings</h4>
+                <div class="setting-row">
+                    <div>
+                        <strong style="font-size: 13px;">🌙 Dark Mode</strong>
+                        <small style="display: block; font-size: 11px; color: #64748b;">Easy on the eyes at night</small>
+                    </div>
+                    <select id="dark-mode-select" style="width: auto; margin: 0; padding: 7px 10px; font-size: 12px;">
+                        <option value="off">☀️ Off</option>
+                        <option value="on">🌙 On</option>
+                        <option value="auto">📱 Same as phone</option>
+                    </select>
+                </div>
+                <div class="setting-row" style="border-bottom: none;">
+                    <div>
+                        <strong style="font-size: 13px;">🔒 Auto-lock</strong>
+                        <small style="display: block; font-size: 11px; color: #64748b;">Ask password / fingerprint again when idle</small>
+                    </div>
+                    <select id="autolock-select" style="width: auto; margin: 0; padding: 7px 10px; font-size: 12px;">
+                        <option value="0">Never</option>
+                        <option value="1">After 1 min</option>
+                        <option value="5">After 5 min</option>
+                        <option value="15">After 15 min</option>
+                        <option value="30">After 30 min</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card" style="text-align: left; padding: 16px; margin-bottom: 12px;">
+                <h4 style="margin: 0 0 10px 0; font-size: 15px; color: #0f172a;">📥 Export & Backup</h4>
+
+                <!-- Row 1: Excel & PDF -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                    <button id="export-excel-btn"
+                        style="width: 100%; background-color: #7adf9f; font-size: 13px; padding: 10px; margin: 0;">📊
+                        Excel (.csv)</button>
+                    <button id="export-pdf-btn"
+                        style="width: 100%; background-color: #d76767; font-size: 13px; padding: 10px; margin: 0;">📄
+                        PDF Report</button>
+                </div>
+
+                <!-- Row 2: Full Backup & Restore -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+                    <button id="backup-json-btn"
+                        style="width: 100%; background-color: #a6d17b; font-size: 13px; padding: 10px; margin: 0;">💾
+                        Full Backup</button>
+                    <label for="restore-json-input"
+                        style="width: 100%; box-sizing: border-box; background-color: #475569; color: white; font-size: 13px; padding: 10px; border-radius: 12px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 600; margin: 0;">📂
+                        Restore</label>
+                    <input type="file" id="restore-json-input" accept=".json" style="display: none;">
+                </div>
+
+                <button id="share-month-btn-2" type="button"
+                    style="width: 100%; background: #25d366; font-size: 13px; padding: 10px; margin: 0 0 8px 0;">📤 Share Month Report (WhatsApp)</button>
+
+                <!-- Row 3: Full-Width Link Folder Button -->
+                <button id="link-folder-btn"
+                    style="width: 100%; background: #4a68ad; font-size: 13px; padding: 11px; margin: 0;">📁 Link
+                    Internal Storage File (Auto-Save)</button>
+            </div>
+
+
+            <!-- 6. Reset & Logout Actions -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px;">
+                <button id="reset-data-btn"
+                    style="background-color: #6c85d5; font-size: 13px; padding: 11px; margin: 0;">⚠️ Reset Data</button>
+                <button id="logout-btn" style="background-color: #e96363; font-size: 13px; padding: 11px; margin: 0;">🚪
+                    Logout</button>
+            </div>
+        </div>
+    </div>
+    <nav class="bottom-nav" style="display: none;">
+        <button id="home-btn" class="nav-tab active-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Home</span>
+        </button>
+        <button id="budget-btn" class="nav-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+            <span>Budget</span>
+        </button>
+        <button id="analysis-btn" class="nav-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span>Analysis</span>
+        </button>
+        <button id="charts-btn" class="nav-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
+                <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
+            </svg>
+            <span>Charts</span>
+        </button>
+        <button id="profile-btn" class="nav-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- Edit Entry Modal -->
+    <div id="edit-modal" class="modal-backdrop" style="display: none;">
+        <div class="modal-card">
+            <h3 style="margin: 0 0 12px 0; font-size: 17px; color: #0f172a;">✏️ Edit Entry</h3>
+            <label class="field-label">Date</label>
+            <input type="date" id="edit-date">
+            <label class="field-label">Description</label>
+            <input type="text" id="edit-title">
+            <label class="field-label">Amount (₹)</label>
+            <input type="text" id="edit-amount" inputmode="decimal" class="calc-amount" autocomplete="off">
+            <div id="edit-cat-wrap">
+                <label class="field-label">Category</label>
+                <select id="edit-category"></select>
+            </div>
+            <div id="edit-acc-wrap">
+                <label class="field-label">Account</label>
+                <select id="edit-account"></select>
+            </div>
+            <label class="field-label">Bill photo</label>
+            <div class="photo-pick" style="margin-bottom: 8px;">
+                <div id="edit-photo-preview"></div>
+                <div style="display: flex; gap: 6px;">
+                    <label for="edit-photo-input" class="photo-btn" style="flex: 1;">📷 Add / Change</label>
+                    <button type="button" id="edit-photo-remove" class="photo-btn" style="flex: 1; color: #b91c1c; border-color: #fecaca;">✕ Remove</button>
+                </div>
+                <input type="file" id="edit-photo-input" accept="image/*" style="display: none;">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;">
+                <button type="button" id="edit-cancel-btn" class="modal-btn" style="background: #e2e8f0; color: #0f172a;">Cancel</button>
+                <button type="button" id="edit-save-btn" class="modal-btn" style="background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff;">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill photo viewer -->
+    <div id="photo-modal" class="modal-backdrop" style="display: none; flex-direction: column; gap: 10px;">
+        <img id="photo-modal-img" alt="Bill photo" style="max-width: 100%; max-height: 80vh; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #fff;">
+        <button type="button" id="photo-modal-close" class="modal-btn" style="width: auto; padding: 10px 24px; background: #ffffff; color: #0f172a;">✕ Close</button>
+    </div>
+
+    <!-- Toast message -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
